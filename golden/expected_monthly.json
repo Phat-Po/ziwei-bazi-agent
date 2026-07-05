@@ -1,0 +1,314 @@
+[
+  {
+    "index": 0,
+    "lunar_name": "丑月（腊月）",
+    "boundary_start": "2026-01-06",
+    "boundary_end": "2026-02-03",
+    "ganzhi": "己丑",
+    "life_on": "父母宫",
+    "sihua": {
+      "禄": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      },
+      "权": {
+        "star": "贪狼",
+        "natal_palace": "福德宫"
+      },
+      "科": {
+        "star": "天梁",
+        "natal_palace": "交友宫"
+      },
+      "忌": {
+        "star": "文曲",
+        "natal_palace": "疾厄宫"
+      }
+    }
+  },
+  {
+    "index": 1,
+    "lunar_name": "寅月（正月）",
+    "boundary_start": "2026-02-04",
+    "boundary_end": "2026-03-05",
+    "ganzhi": "庚寅",
+    "life_on": "田宅宫",
+    "sihua": {
+      "禄": {
+        "star": "太阳",
+        "natal_palace": "子女宫"
+      },
+      "权": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      },
+      "科": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      },
+      "忌": {
+        "star": "天同",
+        "natal_palace": "疾厄宫"
+      }
+    }
+  },
+  {
+    "index": 2,
+    "lunar_name": "卯月（二月）",
+    "boundary_start": "2026-03-06",
+    "boundary_end": "2026-04-04",
+    "ganzhi": "辛卯",
+    "life_on": "官禄宫",
+    "sihua": {
+      "禄": {
+        "star": "巨门",
+        "natal_palace": "田宅宫"
+      },
+      "权": {
+        "star": "太阳",
+        "natal_palace": "子女宫"
+      },
+      "科": {
+        "star": "文曲",
+        "natal_palace": "疾厄宫"
+      },
+      "忌": {
+        "star": "文昌",
+        "natal_palace": "田宅宫"
+      }
+    }
+  },
+  {
+    "index": 3,
+    "lunar_name": "辰月（三月）",
+    "boundary_start": "2026-04-05",
+    "boundary_end": "2026-05-05",
+    "ganzhi": "壬辰",
+    "life_on": "交友宫",
+    "sihua": {
+      "禄": {
+        "star": "天梁",
+        "natal_palace": "交友宫"
+      },
+      "权": {
+        "star": "紫微",
+        "natal_palace": "命宫"
+      },
+      "科": {
+        "star": "左辅",
+        "natal_palace": "疾厄宫"
+      },
+      "忌": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      }
+    }
+  },
+  {
+    "index": 4,
+    "lunar_name": "巳月（四月）",
+    "boundary_start": "2026-05-06",
+    "boundary_end": "2026-06-05",
+    "ganzhi": "癸巳",
+    "life_on": "迁移宫",
+    "sihua": {
+      "禄": {
+        "star": "破军",
+        "natal_palace": "夫妻宫"
+      },
+      "权": {
+        "star": "巨门",
+        "natal_palace": "田宅宫"
+      },
+      "科": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      },
+      "忌": {
+        "star": "贪狼",
+        "natal_palace": "福德宫"
+      }
+    }
+  },
+  {
+    "index": 5,
+    "lunar_name": "午月（五月）",
+    "boundary_start": "2026-06-06",
+    "boundary_end": "2026-07-06",
+    "ganzhi": "甲午",
+    "life_on": "疾厄宫",
+    "sihua": {
+      "禄": {
+        "star": "廉贞",
+        "natal_palace": "官禄宫"
+      },
+      "权": {
+        "star": "破军",
+        "natal_palace": "夫妻宫"
+      },
+      "科": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      },
+      "忌": {
+        "star": "太阳",
+        "natal_palace": "子女宫"
+      }
+    }
+  },
+  {
+    "index": 6,
+    "lunar_name": "未月（六月）",
+    "boundary_start": "2026-07-07",
+    "boundary_end": "2026-08-07",
+    "ganzhi": "乙未",
+    "life_on": "财帛宫",
+    "sihua": {
+      "禄": {
+        "star": "天机",
+        "natal_palace": "兄弟宫"
+      },
+      "权": {
+        "star": "天梁",
+        "natal_palace": "交友宫"
+      },
+      "科": {
+        "star": "紫微",
+        "natal_palace": "命宫"
+      },
+      "忌": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      }
+    }
+  },
+  {
+    "index": 7,
+    "lunar_name": "申月（七月）",
+    "boundary_start": "2026-08-08",
+    "boundary_end": "2026-09-07",
+    "ganzhi": "丙申",
+    "life_on": "子女宫",
+    "sihua": {
+      "禄": {
+        "star": "天同",
+        "natal_palace": "疾厄宫"
+      },
+      "权": {
+        "star": "天机",
+        "natal_palace": "兄弟宫"
+      },
+      "科": {
+        "star": "文昌",
+        "natal_palace": "田宅宫"
+      },
+      "忌": {
+        "star": "廉贞",
+        "natal_palace": "官禄宫"
+      }
+    }
+  },
+  {
+    "index": 8,
+    "lunar_name": "酉月（八月）",
+    "boundary_start": "2026-09-08",
+    "boundary_end": "2026-10-08",
+    "ganzhi": "丁酉",
+    "life_on": "夫妻宫",
+    "sihua": {
+      "禄": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      },
+      "权": {
+        "star": "天同",
+        "natal_palace": "疾厄宫"
+      },
+      "科": {
+        "star": "天机",
+        "natal_palace": "兄弟宫"
+      },
+      "忌": {
+        "star": "巨门",
+        "natal_palace": "田宅宫"
+      }
+    }
+  },
+  {
+    "index": 9,
+    "lunar_name": "戌月（九月）",
+    "boundary_start": "2026-10-09",
+    "boundary_end": "2026-11-07",
+    "ganzhi": "戊戌",
+    "life_on": "兄弟宫",
+    "sihua": {
+      "禄": {
+        "star": "贪狼",
+        "natal_palace": "福德宫"
+      },
+      "权": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      },
+      "科": {
+        "star": "右弼",
+        "natal_palace": "田宅宫"
+      },
+      "忌": {
+        "star": "天机",
+        "natal_palace": "兄弟宫"
+      }
+    }
+  },
+  {
+    "index": 10,
+    "lunar_name": "亥月（十月）",
+    "boundary_start": "2026-11-08",
+    "boundary_end": "2026-12-06",
+    "ganzhi": "己亥",
+    "life_on": "命宫",
+    "sihua": {
+      "禄": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      },
+      "权": {
+        "star": "贪狼",
+        "natal_palace": "福德宫"
+      },
+      "科": {
+        "star": "天梁",
+        "natal_palace": "交友宫"
+      },
+      "忌": {
+        "star": "文曲",
+        "natal_palace": "疾厄宫"
+      }
+    }
+  },
+  {
+    "index": 11,
+    "lunar_name": "子月（冬月）",
+    "boundary_start": "2026-12-07",
+    "boundary_end": "2027-01-05",
+    "ganzhi": "庚子",
+    "life_on": "父母宫",
+    "sihua": {
+      "禄": {
+        "star": "太阳",
+        "natal_palace": "子女宫"
+      },
+      "权": {
+        "star": "武曲",
+        "natal_palace": "财帛宫"
+      },
+      "科": {
+        "star": "太阴",
+        "natal_palace": "父母宫"
+      },
+      "忌": {
+        "star": "天同",
+        "natal_palace": "疾厄宫"
+      }
+    }
+  }
+]

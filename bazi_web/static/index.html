@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>八字解读</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f7;
+      margin: 0;
+      padding: 20px;
+      color: #1d1d1f;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #9b59b6;
+    }
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .checkbox input { width: auto; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #9b59b6, #8e44ad);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .result {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .error {
+      color: #e34d59;
+      background: #fff0f0;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+    .loading {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>八字解读</h1>
+      <p class="subtitle">输入生辰八字，获取 AI 命理分析</p>
+
+      <div class="grid">
+        <div class="field">
+          <label>命主名（可选）</label>
+          <input type="text" id="name" placeholder="张三">
+        </div>
+        <div class="field">
+          <label>性别 *</label>
+          <select id="gender">
+            <option value="男">男</option>
+            <option value="女">女</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>出生日期 *</label>
+          <input type="text" id="date" placeholder="1995-7-21">
+        </div>
+        <div class="field">
+          <label>出生时间 *</label>
+          <input type="text" id="time" placeholder="11:35">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>想问什么 *</label>
+        <input type="text" id="question" placeholder="2026年财运如何？">
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>主题</label>
+          <select id="topic">
+            <option value="总体">总体运势</option>
+            <option value="财运">财运</option>
+            <option value="事业">事业</option>
+            <option value="感情">感情</option>
+            <option value="健康">健康</option>
+            <option value="合作">合作</option>
+            <option value="文书">文书</option>
+            <option value="出行">出行</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>目标时刻 *</label>
+          <input type="text" id="target" placeholder="2026-7-7 4:00">
+        </div>
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" id="useHexagram">
+        <label for="useHexagram" style="margin: 0; font-weight: normal;">同时起梅花时间卦</label>
+      </div>
+
+      <button id="submit" onclick="startInterpret()">开始解读</button>
+      <p class="hint">排盘引擎：lunar_python + iztro-py · 解读仅供参考</p>
+    </div>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const now = new Date();
+    document.getElementById('target').value = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+    async function startInterpret() {
+      const btn = document.getElementById('submit');
+      const output = document.getElementById('output');
+
+      const data = {
+        name: document.getElementById('name').value || '匿名',
+        gender: document.getElementById('gender').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        question: document.getElementById('question').value,
+        topic: document.getElementById('topic').value,
+        target: document.getElementById('target').value,
+        useHexagram: document.getElementById('useHexagram').checked,
+      };
+
+      if (!data.date || !data.time || !data.question || !data.target) {
+        output.innerHTML = '<div class="error">请填写所有必填项</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      output.innerHTML = '<div class="card loading">正在排盘并生成解读...</div>';
+
+      try {
+        const res = await fetch('/api/interpret', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (!res.ok) {
+          output.innerHTML = `<div class="card error">解读失败：${result.detail || result.error}</div>`;
+          return;
+        }
+
+        output.innerHTML = `<div class="card"><div class="result">${escapeHtml(result.interpretation)}</div></div>`;
+      } catch (err) {
+        output.innerHTML = `<div class="card error">请求失败：${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>
