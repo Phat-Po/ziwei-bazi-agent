@@ -2,7 +2,13 @@
 
 # 紫微斗数 · 八字 · 梅花易数
 
-> 排盘如翻书，问事如对谈。一套本地运行的术数参考系统。
+> 本地运行的确定性命理引擎
+
+出生信息输入后，几秒内完成排盘与解读——全程本地计算，无需联网、无 API 成本。
+
+排盘结果与「文墨天机」逐项交叉验证；解读由 409 条确定性规则驱动，每条结论均可追溯至具体规则与盘面依据。输出经三重审查：禁止绝对断言、结构完整性校验、把握程度标注——不确定的信息明确标注"不确定"，凶格如实呈现，不作粉饰。
+
+定位是结构化参考工具，而非玄学预测：把出生信息转化为可追溯、可复盘、可追问的命理分析框架。
 
 **Zi Wei Dou Shu & BaZi Agent** — a deterministic Chinese metaphysics reference system. Input a birth date, time, and question; output a structured chart (Zi Wei natal palace, BaZi four pillars, Mei Hua hexagram), matched against 409 interpretative rules, and handed to an LLM for dialogue-based reading. Pure Python CLI. Zero API cost. Golden-test verifiable.
 
@@ -165,8 +171,6 @@ data/records/readings/<YYYYMMDD_HHMMSS>_<命主或主题>/
 | `verify_golden.py` | 引擎 vs 文墨天机逐项验证 |
 | `verify_rules.py` | 规则命中回归验证 |
 | `lint_report.py` | 报告守门（禁语 + 结构 + 标注） |
-| `PRD-v0.md` | 原始 PRD |
-| `DECISIONS.md` | 架构决策记录（含四化表锁定过程） |
 
 ## 依赖
 
