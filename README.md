@@ -176,6 +176,7 @@ data/records/readings/<YYYYMMDD_HHMMSS>_<命主或主题>/
 
 - Python 3.10+
 - [iztro-py](https://github.com/steven-yang-z/iztro-py) — 紫微斗数安星引擎
+- `lunar_python` / `LunarCalendar` — 农历/节气换算
 - LLM — AI 解读层（规则引擎本身零 API 成本）
 
 ## License
