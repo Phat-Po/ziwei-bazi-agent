@@ -139,7 +139,7 @@ data/records/readings/<YYYYMMDD_HHMMSS>_<命主或主题>/
 
 - 亮度（庙旺利陷）：iztro 与文墨天机口径不同，解读时降权
 - 小星/神煞集合两家不完全重叠，杂曜规则暂缓
-- 流月/流日/流时：已计算但未完全接入 facts/规则（Phase 4）
+- 流月：已接入 facts/规则（`extract_facts.py` 产出 `monthly`/`monthly_topic_flying`，`match_rules.py` 按 `流月→monthly` 匹配，`panorama.py` 有月度窗口排序）；流日/流时已计算，暂未接入事实层
 - golden 仅 2 张盘：闰月、女命逆行大限、其他五行局等边界盘未覆盖
 
 ## 文件地图

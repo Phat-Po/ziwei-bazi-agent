@@ -28,7 +28,8 @@ description: 本地紫微斗数/八字/梅花卦排盘问事系统。当操作�
 问事(1)另需：问题原文 + 目标时间；已存命主可直接说名字（见 profiles/）。
 ```
 
-展示菜单后问一句：要查哪一项？缺什么资料就补什么。
+展示菜单后问一句：要查哪一项？缺什么资料就补什么。并问一句输出格式：
+**「结果要手机 PDF 档案，还是直接文字呈现？」**（默认纯文字；要 PDF 时按 Workflow H 出）。
 
 ## Step -0.5 — 命主档案（profiles/）
 
@@ -95,6 +96,7 @@ Supported topics: `财运`, `感情`, `事业`, `合作`, `文书`, `出行`, `�
 - Hook → 根因 → 跨宫串联 → 现实含义（2-3 种场景）→ 行动建议（三档）→ 边界
 - 结尾邀请追问：「有什么想追问的吗？」
 - 每条结论挂包内事实或规则 ID、信号三档标注、把握程度
+- **专业名词 + 即时大白话**（问事模式默认，不要等操作者提醒）：术语可以出现（如「廉贞」「三方四正」「羊陀齐会」「自化忌」），但每个术语后面必须紧跟一句大白话解释它对现实意味着什么。禁止只堆术语不解释。
 
 ### A5. 追问处理：
 
@@ -278,12 +280,46 @@ Limitations（必须如实告知操作者）：居住方位**暂不支持**（�
 差异，向操作者说明校正量（警告里有明细）。出生时间距时辰边界 ≤10 分钟时必须
 主动建议做此对比。
 
+## Workflow H — 报告转 PDF（可选，仅当操作者要 PDF 时）
+
+把已生成的白话解读 / 问事内容合订成一份手机阅读 PDF。版式唯一模板：`assets/report_template.html`。
+
+### H1. 复制模板并填内容
+
+1. 用 Read 读 `assets/report_template.html`，CSS、封面、板块、页脚全部照抄，只替换内容、不改样式。
+2. 替换封面占位符：`{{NAME}}`（命主名）、`{{BIRTH_INFO}}`（生辰＋性别＋出生地）、`{{TIME_INFO}}`（出生时间；做过真太阳时校正则写「出生时间校正后 HH:MM」）、`{{DATE}}`（生成日期）。
+3. 板块按需保留/删减：有几个主题留几个板块。板块色类固定——大盘 `.panorama`（紫）、财运 `.wealth`（棕）、姻缘 `.love`（粉）；其他主题复用 `.panorama`。
+4. 正文用模板注释里列出的版式组件填：`callout.hook`（开场金句）、`h2`（小节）、`ul/li`＋`badge`（列表＋把握标签 high/mid/low）、`qa`（校准问卷）、`advice-block`（advice-go/wait/hold 三档建议）、`window-table`（窗口/年份表）、`verify-box`（验证信号）、`correction-box`（排盘依据，可选）。
+5. 正文内容来自对应白话版/问事解读，不另写新结论。写到临时文件 `<run_dir>/mobile_report.html`。
+
+### H2. 转 PDF（Chrome headless，模板内已含 CJK 字体 @font-face）
+
+```bash
+cd <项目根>
+HTML="<run_dir>/mobile_report.html"
+OUT="<run_dir>/<命主名>_命理解读合集.pdf"
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --headless=new --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="$OUT" "file://$(pwd)/$HTML"
+```
+
+### H3. 验证中文 + 清理
+
+```bash
+pdfinfo "$OUT" | grep Pages        # 确认页数
+pdftotext "$OUT" - | head -20      # 确认中文没丢（丢字时文件会明显偏小）
+rm -f "$HTML"                      # 清理临时 HTML，只留 PDF
+```
+
+验证通过后把 PDF 路径交给操作者。PDF 落在 `data/records/readings/`（gitignored），不提交。
+
 ## 起盘前检查（所有 Workflow 通用）
 
 1. 出生日期/时间/性别缺一不可；时间只精确到小时也可跑，但要提醒边界风险。
 2. 出生城市：主动问一次；操作者不知道就不带 place 并在结论注明未校正。
 3. 23:00-24:00 出生为晚子时，引擎会自动处理并给警告，照实转述。
 4. package/输出里所有 `⚠️ 警告` 必须原样出现在最终结论里。
+5. 输出格式：开始分析前先问操作者「结果要手机 PDF 档案，还是直接文字呈现？」。要 PDF 走 Workflow H；没问或说不要，就默认纯文字、不额外产 PDF。
 
 ## Hard Rules
 

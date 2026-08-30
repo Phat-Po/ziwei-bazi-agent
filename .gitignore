@@ -25,3 +25,27 @@ docs/phase2_verification.md
 docs/phase3_verification.md
 docs/verification_report.md
 .githooks/
+data/memory.db
+server/__pycache__/
+.env
+.env.*
+!.env.example
+
+# 本地治理文件（Claude/Codex 本地开发用，不进公开仓库）
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# 内部开发文档（含环境/部署/连接细节）
+docs/known-issues.md
+
+# web 产品线（production 后端/前端，本地参考实现仓库不推）
+server/
+web/
+supabase/
+bazi_web/
+prompts/ask_web_prompt.md
+.gcloudignore
+.gcloudignore.docker
+Dockerfile
+.dockerignore
