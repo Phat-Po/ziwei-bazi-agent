@@ -45,3 +45,4 @@ bazi_web/
 Dockerfile
 .dockerignore
 .gcloudignore
+data/records/ui-previews/
