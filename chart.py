@@ -63,11 +63,12 @@ def branch_boundary_warning(hhmm: str, threshold_min: int = 10, corrected: bool 
 
 
 def build_natal(date: str, hhmm: str, gender: str,
-                place: str | None = None, longitude: float | None = None) -> dict:
+                place: str | None = None, longitude: float | None = None,
+                timezone: str | None = None) -> dict:
     correction = None
     if place or longitude is not None:
         from engine.true_solar import correct_birth_time
-        correction = correct_birth_time(date, hhmm, place, longitude)
+        correction = correct_birth_time(date, hhmm, place, longitude, timezone)
         if correction.get("corrected_hhmm"):
             date, hhmm = correction["corrected_date"], correction["corrected_hhmm"]
     hour = int(hhmm.split(":")[0])

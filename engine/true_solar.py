@@ -13,6 +13,7 @@
 
 from datetime import date, datetime, timedelta
 import math
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 STANDARD_MERIDIAN = 120.0
 
@@ -102,7 +103,7 @@ def resolve_longitude(place: str | None = None, longitude: float | None = None) 
 
 
 def correct_birth_time(date_str: str, hhmm: str, place: str | None = None,
-                       longitude: float | None = None) -> dict:
+                       longitude: float | None = None, timezone: str | None = None) -> dict:
     """返回 {corrected_time, dst_minutes, longitude_minutes, eot_minutes, notes, changed}。
 
     date_str 'YYYY-M-D'，hhmm 'HH:MM'。找不到城市时 corrected_time=None 并给出提示。
@@ -118,14 +119,26 @@ def correct_birth_time(date_str: str, hhmm: str, place: str | None = None,
     dt = datetime(y, m, d, h, mi)
 
     region = region_of(place)
+    standard_meridian = STANDARD_MERIDIAN
     dst_min = -60 if in_dst(dt.date(), region) else 0
+    if timezone:
+        try:
+            aware = dt.replace(tzinfo=ZoneInfo(timezone))
+        except ZoneInfoNotFoundError:
+            notes.append(f"未识别时区「{timezone}」，按旧的地区规则校正")
+        else:
+            dst = aware.dst() or timedelta()
+            offset = (aware.utcoffset() or timedelta()) - dst
+            standard_meridian = offset.total_seconds() / 3600 * 15
+            dst_min = -dst.total_seconds() / 60
+            notes.append(f"时区 {timezone}（标准经线 {standard_meridian:.0f}°）")
     if dst_min:
-        notes.append("出生日在该地区夏令时实施期间，钟表时回拨 60 分钟")
-    if region == "HKMO":
+        notes.append(f"出生日在当地夏令时实施期间，钟表时回拨 {abs(dst_min):.0f} 分钟")
+    if region == "HKMO" and not timezone:
         notes.append("港澳夏令时史未收录，若出生于 1979 年前港澳夏令时期间请自行核对")
-    if region is None and place is None:
+    if region is None and place is None and not timezone:
         notes.append("仅提供经度，无法判断夏令时地区，未做夏令时校正")
-    lon_min = (lon - STANDARD_MERIDIAN) * 4.0
+    lon_min = (lon - standard_meridian) * 4.0
     eot_min = equation_of_time_minutes(dt.date())
     total = dst_min + lon_min + eot_min
     corrected = dt + timedelta(minutes=total)

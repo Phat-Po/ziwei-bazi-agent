@@ -307,7 +307,8 @@ def build_context(question: dict) -> dict:
     tbranch = hour_to_branch(int(ttime.split(":")[0]))
 
     chart = build_natal(birth["date"], birth["time"], birth["gender"],
-                        place=birth.get("place"), longitude=birth.get("longitude"))
+                        place=birth.get("place"), longitude=birth.get("longitude"),
+                        timezone=birth.get("timezone"))
     corr = chart["_meta"].get("true_solar_correction")
     if corr and corr.get("corrected_hhmm"):
         # 限流盘与排盘使用同一校正后时刻，保证两者时辰一致
