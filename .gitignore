@@ -40,12 +40,8 @@ CLAUDE.md
 docs/known-issues.md
 
 # web 产品线（production 后端/前端，本地参考实现仓库不推）
-server/
-web/
-supabase/
+web-app/
 bazi_web/
-prompts/ask_web_prompt.md
-.gcloudignore
-.gcloudignore.docker
 Dockerfile
 .dockerignore
+.gcloudignore
